@@ -1,4 +1,5 @@
 package vehicules;
+import java.util.Objects;
 public class Vehicule{
     private String immatriculation;
     private String marque;
@@ -104,5 +105,16 @@ public class Vehicule{
         return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s"
         ,immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
     disponible ? "DISPONIBLE" : "INDISPONIBLE");
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Vehicule autre = (Vehicule) obj;
+        return Objects.equals(this.immatriculation, autre.immatriculation);
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(immatriculation);
     }
 }

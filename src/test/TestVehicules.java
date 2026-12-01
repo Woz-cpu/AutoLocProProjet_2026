@@ -32,6 +32,24 @@ public class TestVehicules {
         System.out.print("Apres 250 km : ");
         v2.afficherInfos();
 
+        // Etape 2 Test et equals
+        Vehicule v4 = new Vehicule("ZZ-999-ZZ", "Peugeot", "208", 40.0);
+        Vehicule v5 = new Vehicule("ZZ-999-ZZ", "Peugeot", "208", 40.0);
+
+        System.out.println("v4 == v5 : " + (v4 == v5));
+        System.out.println("v4.equals(v5) : " + v4.equals(v5));
+        // tableau des 3 vehicules
+        Vehicule[] flotte = {
+            new Vehicule("AA-111-BB", "Peugeot", "308", 45.0),
+            new Vehicule("AA-222-BB", "Citroen", "C3", 30.0),
+            new Vehicule("AA-333-BB", "Toyota", "Yaris",38.0)
+        };
+        for (Vehicule v : flotte) {
+            System.out.println(v);
+        }
+        // compteur
+        System.out.println("Nombre de vehicules crees : " + Vehicule.getCompteurVehicules());
+
         sc.close();
 
     }
