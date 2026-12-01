@@ -40,8 +40,21 @@ public class Client {
     }
 
     public Client(Client c) {
-        this(c.nom, c.prenom, c.numeroPermis, c.telephone, c.anneeNaissance);
+    if (c != null) {
+     this.nom = c.nom;
+     this.prenom = c.prenom;
+     this.numeroPermis = c.numeroPermis;
+     this.telephone = c.telephone;
+     this.anneeNaissance = c.anneeNaissance;}
+    else {
+     this.nom = "N/A";
+     this.prenom = "N/A";
+     this.numeroPermis = "N/A";
+     this.telephone = "N/A";
+     this.anneeNaissance = 2000;
     }
+    compteurClients++;
+    System.out.println("Client cree via le constructeur de copie :");}  
 
     public int calculerAge(int anneeCourante) {
         return anneeCourante - anneeNaissance;
@@ -84,4 +97,7 @@ public class Client {
     public static int getCompteurClients() {
         return compteurClients;
     }
+
+    }
+
 }
