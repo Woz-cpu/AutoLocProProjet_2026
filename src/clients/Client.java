@@ -111,4 +111,7 @@ public class Client { // Classe représentant un client
     public int hashCode() { // Même attribut que equals()
         return numeroPermis.hashCode();
     }
+    public double calculerRemise() {
+        return 0.0;
+    }
 }
