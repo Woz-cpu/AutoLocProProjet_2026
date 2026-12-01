@@ -20,6 +20,8 @@ public class TestVehicules {
         Vehicule v2 = new Vehicule(immatriculation, marque, modele, 35.0);
         v2.afficherInfos();
 
+        System.out.println(v2);
+
         Vehicule v3 = new Vehicule(v2);
         v3.afficherInfos();
 

@@ -8,10 +8,11 @@ public class Vehicule{
     private boolean disponible;
 
     private static int compteurVehicules = 0;
-    private static final String DEVISE = "EUR";
+    public static final String DEVISE = "EUR";
 //constructeur neutre
     public Vehicule(){
         System.out.println("Constructeur par defaut appele");
+        compteurVehicules++;
         this.immatriculation = "N/A";
         this.marque = "N/A";
         this.modele = "N/A";
@@ -21,7 +22,8 @@ public class Vehicule{
     }
     //initialisation neutre
     public Vehicule(String immatriculation, String marque,String modele, double tarifJournalier){
-        System.out.println("Constructeur d'initialisaiton appele");
+        System.out.println("Constructeur d'initialisation appele");
+        compteurVehicules++;
         this.immatriculation =immatriculation;
         this.marque = marque;
         this.modele = modele;
@@ -32,6 +34,7 @@ public class Vehicule{
     //constructeur de copie
     public Vehicule(Vehicule v){
         System.out.println("Constructeur de copie appele");
+        compteurVehicules++;
         if (v != null){
             this.immatriculation = v.immatriculation;
             this.marque = v.marque;
@@ -41,7 +44,10 @@ public class Vehicule{
             this.disponible = v.disponible;
         }
     }
-
+//compteur vehicule
+    public static int getCompteurVehicules() {
+        return compteurVehicules;
+    }
     
     public String getImmatriculation() {
         return immatriculation;
@@ -92,5 +98,11 @@ public class Vehicule{
     public void afficherInfos(){
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='"+ marque + "', modele='" + modele +
         "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", disponible=" + disponible + "}");
+    }
+    @Override
+    public String toString(){
+        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s"
+        ,immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
+    disponible ? "DISPONIBLE" : "INDISPONIBLE");
     }
 }
