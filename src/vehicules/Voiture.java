@@ -1,6 +1,6 @@
 package vehicules;
 
-public class Voiture extends Vehicule {
+public class Voiture extends Vehicule { // Classe représentant une voiture
 
     private int nombrePlaces;
     private String typeCarburant;
@@ -9,17 +9,24 @@ public class Voiture extends Vehicule {
 
     public Voiture(String immat, String marque, String
     modele, double tarif, int places, String carburant,
-    boolean auto) {
+    boolean auto) { // Constructeur d'initialisation
 
         super(immat, marque, modele, tarif);
         this.nombrePlaces = places;
         this.typeCarburant = carburant;
         this.boiteAutomatique = auto;
     }
-    public Voiture(Voiture v) {
+
+    public Voiture() { // Constructeur par défaut
+        super();
+        this.nombrePlaces = 0;
+        this.typeCarburant = "N/A";
+        this.boiteAutomatique = false;
+    }
+
+    public Voiture(Voiture v) { // Constructeur de copie
         super(v);
         if (v != null) {
-      
             this.nombrePlaces = v.nombrePlaces;
             this.typeCarburant = v.typeCarburant;
             this.boiteAutomatique = v.boiteAutomatique;
@@ -32,7 +39,7 @@ public class Voiture extends Vehicule {
         }
 
     }
-    public int getNombrePlaces() {
+    public int getNombrePlaces() { // Méthode pour obtenir le nombre de places
         return nombrePlaces;
     }
     public void setNombrePlaces(int nombrePlaces) {
