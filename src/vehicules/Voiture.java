@@ -25,7 +25,7 @@ public class Voiture extends Vehicule {
             this.boiteAutomatique = v.boiteAutomatique;
         }
         else {
-            
+
             this.nombrePlaces = 0;
             this.typeCarburant = "N/A";
             this.boiteAutomatique = false;
@@ -52,3 +52,4 @@ public class Voiture extends Vehicule {
     }
 
 }
+lol
