@@ -3,7 +3,7 @@ package clients;
 public class Client { // Classe représentant un client
     private String nom;
     private String prenom;
-    private String numeroPermis;
+    private final String numeroPermis;
     private String telephone;
     private int anneeNaissance;
 
@@ -82,9 +82,6 @@ public class Client { // Classe représentant un client
     public void setPrenom(String prenom) { // Setter pour le prenom
         this.prenom = prenom;
     }
-    public void setNumeroPermis(String numeroPermis) { // Setter pour le numero de permis
-        this.numeroPermis = numeroPermis;
-    }
     public void setTelephone(String telephone) { // Setter pour le numero de telephone
         this.telephone = telephone;
     }
@@ -98,4 +95,20 @@ public class Client { // Classe représentant un client
         return compteurClients;
     }
 
+    @Override
+    public boolean equals(Object obj) { // Deux clients sont égaux s'ils ont le même numéro de permis
+        if (!(obj instanceof Client)) return false; // null ou pas un Client
+        Client autre = (Client) obj;
+        return numeroPermis.equals(autre.numeroPermis);
+    }
+
+    @Override
+    public String toString() {
+        return nom + " " + prenom + " - permis " + numeroPermis + " - tel " + telephone + " - ne en " + anneeNaissance;
+    }
+
+    @Override
+    public int hashCode() { // Même attribut que equals()
+        return numeroPermis.hashCode();
+    }
 }
