@@ -1,6 +1,7 @@
 package test;
 import java.util.Scanner;
 import vehicules.Vehicule;
+import vehicules.Voiture;
 
 public class TestVehicules {
     public static void main(String[] args){
@@ -49,6 +50,10 @@ public class TestVehicules {
         }
         // compteur
         System.out.println("Nombre de vehicules crees : " + Vehicule.getCompteurVehicules());
+
+        //Etape 3
+        Voiture vo = new Voiture("AA-111-BB", "Peugeot", "308", 45.0, 5, "Essence", false);
+        System.out.println(vo);
 
         sc.close();
 

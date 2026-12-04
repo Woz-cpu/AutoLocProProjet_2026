@@ -57,5 +57,12 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
     public void setBoiteAutomatique(boolean boiteAutomatique) {
         this.boiteAutomatique = boiteAutomatique;
     }
+    // toString pour completer l'affichage vehicule avec les infos de la voiture
+    @Override
+    public String toString() {
+        return super.toString() + String.format(" -%d pages - %s - %s", //super -> afficher partie commune qui vient de Vehicule
+            nombrePlaces, typeCarburant,
+            boiteAutomatique ? "automatique" : "manuelle");
+    }
 
 }
