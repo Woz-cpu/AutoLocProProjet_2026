@@ -6,7 +6,7 @@ public class Vehicule{
     protected String modele;
     protected int kilometrage;
     protected double tarifJournalier;
-    protected boolean disponible;
+    protected EtatVehicule etat;
 
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
@@ -19,7 +19,7 @@ public class Vehicule{
         this.modele = "N/A";
         this.kilometrage = 0;
         this.tarifJournalier =0.0;
-        this.disponible =true;
+        this.etat =EtatVehicule.DISPONIBLE;
     }
     //initialisation neutre
     public Vehicule(String immatriculation, String marque,String modele, double tarifJournalier){
@@ -30,7 +30,7 @@ public class Vehicule{
         this.modele = modele;
         this.kilometrage = 0;
         this.tarifJournalier = tarifJournalier;
-        this.disponible =true;
+        this.etat =EtatVehicule.DISPONIBLE;
     }
     //constructeur de copie
     public Vehicule(Vehicule v){
@@ -42,7 +42,7 @@ public class Vehicule{
             this.modele = v.modele;
             this.kilometrage = v.kilometrage;
             this.tarifJournalier = v.tarifJournalier;
-            this.disponible = v.disponible;
+            this.etat = v.etat;
         }
     }
 //compteur vehicule
@@ -85,26 +85,32 @@ public class Vehicule{
             this.tarifJournalier = tarifJournalier;
         }
     }
+
+    //retourner true si l'état du vehicule est dispo
     public boolean isDisponible() {
-        return disponible;
+        return etat ==EtatVehicule.DISPONIBLE;
     }
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    //retourner l'état du véhicule sous forme de texte (dispo, loué ou en maintenance)
+    public EtatVehicule getEtat() {
+        return etat;
+    }//modifie l'état vehicule (met a jour le nouvel état du véhicule)
+    public void setEtat(EtatVehicule etat) {
+        this.etat = etat;
     }
+
     //methode pour modifier le contenu de la copie
     public void rouler(int kilometrage){
         this.kilometrage += kilometrage;
     }
     // methode affichage
-    public void afficherInfos(){
+        public void afficherInfos(){
         System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='"+ marque + "', modele='" + modele +
-        "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", disponible=" + disponible + "}");
+        "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", etat=" + etat + "}");
     }
-    @Override
+        @Override
     public String toString(){
-        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s"
-        ,immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-    disponible ? "DISPONIBLE" : "INDISPONIBLE");
+        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
+                immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE, etat);
     }
     @Override
     public boolean equals(Object obj) {
