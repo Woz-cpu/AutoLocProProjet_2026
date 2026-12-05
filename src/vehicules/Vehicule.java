@@ -1,15 +1,22 @@
 package vehicules;
 import java.util.Objects;
-public class Vehicule{
+import interfaces.Assurable;
+import interfaces.Reservable;
+import clients.Client;
+
+public class Vehicule implements Assurable, Reservable {
     protected String immatriculation;
     protected String marque;
     protected String modele;
     protected int kilometrage;
     protected double tarifJournalier;
     protected EtatVehicule etat;
+    private boolean assure;
+    private double franchise;
 
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
+
 //constructeur neutre
     public Vehicule(){
         System.out.println("Constructeur par defaut appele");
@@ -122,5 +129,39 @@ public class Vehicule{
     @Override
     public int hashCode() {
         return Objects.hash(immatriculation);
+    }
+    //indique si le véhicule peut être réservé et renvoie true si le vehicule est dispo
+    @Override
+    public boolean estDisponiblePourReservation() {
+        return etat == EtatVehicule.DISPONIBLE;
+    }
+    // Réserve le véhicule pour un client et l'état devient loué et la durée est attribuée
+    @Override
+    public void reserver(Client client, int dureeJours) {
+        etat = EtatVehicule.LOUE;
+    }
+    //Libère le véhicule (redevient disponible)
+    @Override
+    public void libererReservation() {
+        etat = EtatVehicule.DISPONIBLE;
+    }
+
+    //Calcule la prime d'assurance journaliere du vehicule
+    @Override
+    public double calculerPrimeAssurance() {
+        return TAUX_BASE_ASSURANCE * tarifJournalier;
+    }
+
+    //indique si le véhicule est assuré
+    @Override
+    public boolean estAssure() {
+        return assure;
+    }
+
+    //Souscrit une assurance pour le véhicule
+    @Override
+    public void souscrireAssurance(double montantFranchise) {
+        this.franchise = montantFranchise;
+        this.assure = true;
     }
 }
