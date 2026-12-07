@@ -43,4 +43,13 @@ public class Moto extends Vehicule { // Classe représentant une moto
         return super.toString() + " - " + cylindree + " cm3";
     }
 
+    @Override
+    public double calculerTarifLocation(int nbJours) { // tarif x nbJours, pas de remise
+        return tarifJournalier * nbJours;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "Moto";
+    }
 }

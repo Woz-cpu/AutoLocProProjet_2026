@@ -68,4 +68,18 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
             boiteAutomatique ? "automatique" : "manuelle");
     }
 
+    @Override
+    public double calculerTarifLocation(int nbJours) { // tarif x nbJours, -10% a partir de 7 jours
+        double total = tarifJournalier * nbJours;
+        if (nbJours >= 7) {
+            total = total * 0.9;
+        }
+        return total;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "Voiture";
+    }
+
 }

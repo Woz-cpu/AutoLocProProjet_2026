@@ -4,7 +4,7 @@ import interfaces.Assurable;
 import interfaces.Reservable;
 import java.util.Objects;
 
-public class Vehicule implements Assurable, Reservable {
+public abstract class Vehicule implements Assurable, Reservable {
     protected String immatriculation;
     protected String marque;
     protected String modele;
@@ -51,6 +51,17 @@ public class Vehicule implements Assurable, Reservable {
             this.tarifJournalier = v.tarifJournalier;
             this.etat = v.etat;
         }
+    }
+
+    //calcule le prix de la location, chaque categorie a sa propre regle
+    public abstract double calculerTarifLocation(int nbJours);
+
+    //retourne le nom de la categorie (Voiture, Moto...)
+    public abstract String getCategorie();
+
+    //affiche un message de log pour le vehicule
+    protected void journaliser(String action) {
+        System.out.println("[LOG] " + getCategorie() + " " + immatriculation + " : " + action);
     }
 //compteur vehicule
     public static int getCompteurVehicules() {

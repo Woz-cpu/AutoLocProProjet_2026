@@ -1,4 +1,5 @@
 package vehicules;
+
 public class Utilitaire extends Vehicule { // Classe représentant un véhicule utilitaire
     private final double volumeChargement; //en m3
     private final double capaciteCharge; //en kg
@@ -39,5 +40,15 @@ public class Utilitaire extends Vehicule { // Classe représentant un véhicule 
     @Override
     public String toString() { // Complète l'affichage de Vehicule avec le volume et la capacité
         return super.toString() + " - " + volumeChargement + " m3 - " + capaciteCharge + " kg";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) { // tarif x nbJours + 20 EUR de frais fixes
+        return tarifJournalier * nbJours + 20;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "Utilitaire";
     }
 }

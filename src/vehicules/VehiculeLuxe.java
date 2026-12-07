@@ -42,4 +42,18 @@ public class VehiculeLuxe extends Voiture {
     public String toString() { // Complète l'affichage de Voiture avec le chauffeur et les options
         return super.toString() + " - chauffeur : " + (chauffeurInclus ? "oui" : "non") + " - options : " + String.join(", ", options);
     }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) { // tarif Voiture x 1.5, + 80 EUR par jour si chauffeur
+        double total = super.calculerTarifLocation(nbJours) * 1.5;
+        if (chauffeurInclus) {
+            total = total + 80 * nbJours;
+        }
+        return total;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "Luxe";
+    }
 }

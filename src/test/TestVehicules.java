@@ -9,7 +9,8 @@ import vehicules.VehiculeLuxe;
 public class TestVehicules {
     public static void main(String[] args){
 
-        Vehicule v1 = new Vehicule();
+        // Vehicule est abstraite : new Vehicule() ne compile plus, on utilise des Voiture
+        Voiture v1 = new Voiture();
         v1.afficherInfos();
 
         Scanner sc = new Scanner(System.in);
@@ -21,12 +22,12 @@ public class TestVehicules {
         System.out.print("Modele :");
         String modele = sc.nextLine();
         
-        Vehicule v2 = new Vehicule(immatriculation, marque, modele, 35.0);
+        Voiture v2 = new Voiture(immatriculation, marque, modele, 35.0, 5, "Essence", false);
         v2.afficherInfos();
 
         System.out.println(v2);
 
-        Vehicule v3 = new Vehicule(v2);
+        Voiture v3 = new Voiture(v2);
         v3.afficherInfos();
 
         //Test méthode
@@ -37,16 +38,16 @@ public class TestVehicules {
         v2.afficherInfos();
 
         // Etape 2 Test et equals
-        Vehicule v4 = new Vehicule("ZZ-999-ZZ", "Peugeot", "208", 40.0);
-        Vehicule v5 = new Vehicule("ZZ-999-ZZ", "Peugeot", "208", 40.0);
+        Voiture v4 = new Voiture("ZZ-999-ZZ", "Peugeot", "208", 40.0, 5, "Essence", false);
+        Voiture v5 = new Voiture("ZZ-999-ZZ", "Peugeot", "208", 40.0, 5, "Essence", false);
 
         System.out.println("v4 == v5 : " + (v4 == v5));
         System.out.println("v4.equals(v5) : " + v4.equals(v5));
         // tableau des 3 vehicules
         Vehicule[] flotte = {
-            new Vehicule("AA-111-BB", "Peugeot", "308", 45.0),
-            new Vehicule("AA-222-BB", "Citroen", "C3", 30.0),
-            new Vehicule("AA-333-BB", "Toyota", "Yaris",38.0)
+            new Voiture("AA-111-BB", "Peugeot", "308", 45.0, 5, "Essence", false),
+            new Voiture("AA-222-BB", "Citroen", "C3", 30.0, 5, "Diesel", false),
+            new Voiture("AA-333-BB", "Toyota", "Yaris", 38.0, 5, "Hybride", true)
         };
         for (Vehicule v : flotte) {
             System.out.println(v);
@@ -75,6 +76,12 @@ public class TestVehicules {
                 Utilitaire u = (Utilitaire) v; // downcast explicite
                 System.out.println("Peut transporter 1000 kg : " + u.peutTransporter(1000));
             }
+        }
+
+        //Etape 4
+        // tarif et categorie de chaque vehicule pour 7 jours
+        for (Vehicule v : flottePoly) {
+            System.out.println(v.getCategorie() + " " + v.getImmatriculation() + " : 7 jours = " + v.calculerTarifLocation(7) + " " + Vehicule.DEVISE);
         }
 
         sc.close();
