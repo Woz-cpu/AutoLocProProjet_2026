@@ -1,10 +1,13 @@
 package vehicules;
 
-public class Voiture extends Vehicule { // Classe représentant une voiture
+import interfaces.Maintenable;
+
+public class Voiture extends Vehicule implements Maintenable { // Classe représentant une voiture
 
     private int nombrePlaces;
     private String typeCarburant;
     private boolean boiteAutomatique;
+    private int kmProchainEntretien;
 
 
     public Voiture(String immat, String marque, String
@@ -16,6 +19,7 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
         this.nombrePlaces = places;
         this.typeCarburant = carburant;
         this.boiteAutomatique = auto;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Voiture() { // Constructeur par défaut
@@ -24,6 +28,7 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
         this.nombrePlaces = 0;
         this.typeCarburant = "N/A";
         this.boiteAutomatique = false;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Voiture(Voiture v) { // Constructeur de copie
@@ -33,12 +38,14 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
             this.nombrePlaces = v.nombrePlaces;
             this.typeCarburant = v.typeCarburant;
             this.boiteAutomatique = v.boiteAutomatique;
+            this.kmProchainEntretien = v.kmProchainEntretien;
         }
         else {
 
             this.nombrePlaces = 0;
             this.typeCarburant = "N/A";
             this.boiteAutomatique = false;
+            this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
         }
 
     }
@@ -60,6 +67,25 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
     public void setBoiteAutomatique(boolean boiteAutomatique) {
         this.boiteAutomatique = boiteAutomatique;
     }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) { // Fixe le kilométrage du prochain entretien
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien() { // Retourne true si le kilométrage a atteint le seuil d'entretien
+        return kilometrage >= kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() { // Effectue l'entretien et remet le véhicule disponible
+        this.etat = EtatVehicule.EN_MAINTENANCE;
+        journaliser("Entretien effectue");
+        this.kmProchainEntretien = this.kilometrage + KM_ENTRE_ENTRETIENS;
+        this.etat = EtatVehicule.DISPONIBLE;
+    }
+
     // toString pour completer l'affichage vehicule avec les infos de la voiture
     @Override
     public String toString() {
