@@ -4,10 +4,15 @@ package clients;
  * Classe représentant un client de l'agence.
  */
 public class Client {
+    /** Nom du client. */
     private String nom;
+    /** Prénom du client. */
     private String prenom;
+    /** Numéro de permis, unique et non modifiable. */
     private final String numeroPermis;
+    /** Numéro de téléphone du client. */
     private String telephone;
+    /** Année de naissance du client. */
     private int anneeNaissance;
 
     /**
@@ -167,6 +172,7 @@ public class Client {
         this.anneeNaissance = anneeNaissance;
     }
 
+    /** Nombre total de clients créés. */
     private static int compteurClients = 0;
 
     /**

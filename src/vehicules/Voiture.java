@@ -7,9 +7,13 @@ import interfaces.Maintenable;
  */
 public class Voiture extends Vehicule implements Maintenable {
 
+    /** Nombre de places de la voiture. */
     private int nombrePlaces;
+    /** Type de carburant (Essence, Diesel, Electrique...). */
     private String typeCarburant;
+    /** Indique si la voiture a une boîte automatique. */
     private boolean boiteAutomatique;
+    /** Kilométrage du prochain entretien. */
     private int kmProchainEntretien;
 
     /**

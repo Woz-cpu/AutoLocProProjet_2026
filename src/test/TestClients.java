@@ -1,7 +1,22 @@
 package test;
 import clients.Client;
 
+/**
+ * Classe de test des clients.
+ */
 public class TestClients {
+
+    /**
+     * Constructeur privé : classe de test uniquement.
+     */
+    private TestClients() {
+    }
+
+    /**
+     * Lance les tests des clients.
+     *
+     * @param args les arguments de la ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
     Client client1 = new Client( "Sean", "MOY", "6767676767", "1234567890", 2007);
     System.out.println("\nNom client1: " + client1.getNom() + "\n");

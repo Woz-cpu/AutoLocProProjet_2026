@@ -13,11 +13,17 @@ import vehicules.Voiture;
  * Classe centrale de gestion de l'agence : flotte, clients et contrats.
  */
 public class AgenceLocation {
+    /** Tableau des véhicules de l'agence. */
     private Vehicule[] flotte;
+    /** Tableau des clients de l'agence. */
     private Client[] clients;
+    /** Tableau des contrats de location. */
     private ContratLocation[] contrats;
+    /** Nombre de véhicules dans la flotte. */
     private int nbVehicules;
+    /** Nombre de clients enregistrés. */
     private int nbClients;
+    /** Nombre de contrats créés. */
     private int nbContrats;
 
     /**

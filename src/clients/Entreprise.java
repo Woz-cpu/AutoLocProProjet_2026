@@ -5,7 +5,9 @@ package clients;
  */
 public class Entreprise extends Client {
 
+    /** Raison sociale de l'entreprise. */
     private String raisonSociale;
+    /** Numéro SIRET de l'entreprise. */
     private String siret;
 
     /**

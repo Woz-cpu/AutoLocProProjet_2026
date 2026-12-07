@@ -8,10 +8,15 @@ import vehicules.Vehicule;
  * Classe représentant un contrat de location entre un client et un véhicule.
  */
 public class ContratLocation {
+    /** Client qui loue le véhicule. */
     private Client client;
+    /** Véhicule loué. */
     private Vehicule vehicule;
+    /** Jour de début de la location (1 à 365). */
     private int dateDebut;
+    /** Durée de la location en jours. */
     private int dureeJours;
+    /** Indique si le contrat est clôturé. */
     private boolean cloture;
 
     /**

@@ -11,8 +11,22 @@ import vehicules.Vehicule;
 import vehicules.VehiculeLuxe;
 import vehicules.Voiture;
 
-public class MenuPrincipal { // Programme principal de l'agence avec menu console
+/**
+ * Programme principal de l'agence avec menu console.
+ */
+public class MenuPrincipal {
 
+    /**
+     * Constructeur privé : la classe ne sert qu'à lancer le programme.
+     */
+    private MenuPrincipal() {
+    }
+
+    /**
+     * Point d'entrée du programme : crée les données de démonstration puis affiche le menu.
+     *
+     * @param args les arguments de la ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         AgenceLocation agence = new AgenceLocation(50, 50, 100);

@@ -6,8 +6,11 @@ import interfaces.Maintenable;
  * Classe représentant un véhicule utilitaire.
  */
 public class Utilitaire extends Vehicule implements Maintenable {
-    private final double volumeChargement; //en m3
-    private final double capaciteCharge; //en kg
+    /** Volume de chargement en m3. */
+    private final double volumeChargement;
+    /** Capacité de charge en kg. */
+    private final double capaciteCharge;
+    /** Kilométrage du prochain entretien. */
     private int kmProchainEntretien;
 
     /**

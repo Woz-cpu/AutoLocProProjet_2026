@@ -22,9 +22,12 @@ public abstract class Vehicule implements Assurable, Reservable {
     protected double tarifJournalier;
     /** État du véhicule : disponible, loué ou en maintenance. */
     protected EtatVehicule etat;
+    /** Indique si une assurance a été souscrite. */
     private boolean assure;
+    /** Montant de la franchise d'assurance. */
     private double franchise;
 
+    /** Nombre total de véhicules créés. */
     private static int compteurVehicules = 0;
     /** Devise utilisée pour tous les prix. */
     public static final String DEVISE = "EUR";

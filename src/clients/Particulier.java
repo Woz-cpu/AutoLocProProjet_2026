@@ -4,6 +4,7 @@ package clients;
  * Classe représentant un client particulier.
  */
 public class Particulier extends Client {
+    /** Indique si le client est assuré depuis plus d'un an. */
     private boolean estAssurePlusUnAn;
 
     /**

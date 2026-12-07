@@ -4,7 +4,9 @@ package vehicules;
  * Classe représentant une voiture de luxe, avec chauffeur possible et options premium.
  */
 public class VehiculeLuxe extends Voiture {
+    /** Indique si un chauffeur est inclus dans la location. */
     private boolean chauffeurInclus;
+    /** Liste des options premium du véhicule. */
     private String[] options;
 
     /**

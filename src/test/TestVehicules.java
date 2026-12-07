@@ -7,7 +7,22 @@ import vehicules.Vehicule;
 import vehicules.VehiculeLuxe;
 import vehicules.Voiture;
 
+/**
+ * Classe de test des véhicules.
+ */
 public class TestVehicules {
+
+    /**
+     * Constructeur privé : classe de test uniquement.
+     */
+    private TestVehicules() {
+    }
+
+    /**
+     * Lance les tests des véhicules.
+     *
+     * @param args les arguments de la ligne de commande (non utilisés)
+     */
     public static void main(String[] args){
 
         Voiture v1 = new Voiture();

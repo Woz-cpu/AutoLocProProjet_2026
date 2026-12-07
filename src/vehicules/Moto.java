@@ -7,7 +7,9 @@ import interfaces.Maintenable;
  */
 public class Moto extends Vehicule implements Maintenable {
 
-    private int cylindree; // en cm3
+    /** Cylindrée de la moto en cm3. */
+    private int cylindree;
+    /** Kilométrage du prochain entretien. */
     private int kmProchainEntretien;
 
     /**
