@@ -40,7 +40,7 @@ public abstract class Vehicule implements Assurable, Reservable {
         this.etat =EtatVehicule.DISPONIBLE;
     }
     //constructeur de copie
-    public Vehicule(Vehicule v){
+    protected Vehicule(Vehicule v){
         System.out.println("Constructeur de copie appele");
         compteurVehicules++;
         if (v != null){
