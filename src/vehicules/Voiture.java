@@ -12,6 +12,7 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
     boolean auto) { // Constructeur d'initialisation
 
         super(immat, marque, modele, tarif);
+        System.out.println("Constructeur d'initialisation Voiture appele");
         this.nombrePlaces = places;
         this.typeCarburant = carburant;
         this.boiteAutomatique = auto;
@@ -19,6 +20,7 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
 
     public Voiture() { // Constructeur par défaut
         super();
+        System.out.println("Constructeur par defaut Voiture appele");
         this.nombrePlaces = 0;
         this.typeCarburant = "N/A";
         this.boiteAutomatique = false;
@@ -26,6 +28,7 @@ public class Voiture extends Vehicule { // Classe représentant une voiture
 
     public Voiture(Voiture v) { // Constructeur de copie
         super(v);
+        System.out.println("Constructeur de copie Voiture appele");
         if (v != null) {
             this.nombrePlaces = v.nombrePlaces;
             this.typeCarburant = v.typeCarburant;

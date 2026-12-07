@@ -5,18 +5,21 @@ public class Utilitaire extends Vehicule { // Classe représentant un véhicule 
 
     public Utilitaire(String immat, String marque, String modele, double tarif, double volume, double capaciteCharge) { // Constructeur d'initialisation
         super(immat, marque, modele, tarif);
+        System.out.println("Constructeur d'initialisation Utilitaire appele");
         this.volumeChargement = volume;
         this.capaciteCharge = capaciteCharge;
     }
 
     public Utilitaire() { // Constructeur par défaut
         super();
+        System.out.println("Constructeur par defaut Utilitaire appele");
         this.volumeChargement = 0.0;
         this.capaciteCharge = 0.0;
     }
 
     public Utilitaire(Utilitaire u) { // Constructeur de copie
         super(u);
+        System.out.println("Constructeur de copie Utilitaire appele");
         if (u != null) {
             this.volumeChargement = u.volumeChargement;
             this.capaciteCharge = u.capaciteCharge;

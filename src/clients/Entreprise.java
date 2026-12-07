@@ -8,18 +8,21 @@ public class Entreprise extends Client {
     public Entreprise(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, String raisonSociale, String siret) { // Constructeur d'initialisation
         
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
+        System.out.println("Constructeur d'initialisation Entreprise appele");
         this.raisonSociale = raisonSociale;
         this.siret = siret;
     }
 
     public Entreprise() { // Constructeur par défaut
         super();
+        System.out.println("Constructeur par defaut Entreprise appele");
         this.raisonSociale = "N/A";
         this.siret = "N/A";
     }
 
     public Entreprise(Entreprise e) { // Constructeur de copie
         super(e);
+        System.out.println("Constructeur de copie Entreprise appele");
         if (e != null) {
             this.raisonSociale = e.raisonSociale;
             this.siret = e.siret;

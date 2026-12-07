@@ -6,16 +6,19 @@ public class Moto extends Vehicule { // Classe représentant une moto
 
     public Moto(String immat, String marque, String modele, double tarif, int cylindree) { // Constructeur d'initialisation
         super(immat, marque, modele, tarif);
+        System.out.println("Constructeur d'initialisation Moto appele");
         this.cylindree = cylindree;
     }
 
     public Moto() { // Constructeur par défaut
         super();
+        System.out.println("Constructeur par defaut Moto appele");
         this.cylindree = 0;
     }
 
     public Moto(Moto m) { // Constructeur de copie
         super(m);
+        System.out.println("Constructeur de copie Moto appele");
         if (m != null) {
             this.cylindree = m.cylindree;
         } else {

@@ -5,16 +5,19 @@ public class Particulier extends Client {
 
     public Particulier(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, boolean estAssurePlusUnAn) { // Constructeur d'initialisation
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
+        System.out.println("Constructeur d'initialisation Particulier appele");
         this.estAssurePlusUnAn = estAssurePlusUnAn;
     }
 
     public Particulier() { // Constructeur par défaut
         super();
+        System.out.println("Constructeur par defaut Particulier appele");
         this.estAssurePlusUnAn = false;
     }
 
     public Particulier(Particulier p) { // Constructeur de copie
         super(p);
+        System.out.println("Constructeur de copie Particulier appele");
         if (p != null) {
             this.estAssurePlusUnAn = p.estAssurePlusUnAn;
         } else {
