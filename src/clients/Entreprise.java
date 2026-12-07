@@ -1,26 +1,48 @@
 package clients;
 
+/**
+ * Classe représentant un client professionnel (entreprise).
+ */
 public class Entreprise extends Client {
 
     private String raisonSociale;
     private String siret;
 
-    public Entreprise(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, String raisonSociale, String siret) { // Constructeur d'initialisation
-        
+    /**
+     * Constructeur d'initialisation.
+     *
+     * @param nom le nom du contact
+     * @param prenom le prénom du contact
+     * @param numeroPermis le numéro de permis
+     * @param telephone le numéro de téléphone
+     * @param anneeNaissance l'année de naissance
+     * @param raisonSociale le nom de l'entreprise
+     * @param siret le numéro SIRET
+     */
+    public Entreprise(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, String raisonSociale, String siret) {
+
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
         System.out.println("Constructeur d'initialisation Entreprise appele");
         this.raisonSociale = raisonSociale;
         this.siret = siret;
     }
 
-    public Entreprise() { // Constructeur par défaut
+    /**
+     * Constructeur par défaut.
+     */
+    public Entreprise() {
         super();
         System.out.println("Constructeur par defaut Entreprise appele");
         this.raisonSociale = "N/A";
         this.siret = "N/A";
     }
 
-    public Entreprise(Entreprise e) { // Constructeur de copie
+    /**
+     * Constructeur de copie.
+     *
+     * @param e l'entreprise à copier
+     */
+    public Entreprise(Entreprise e) {
         super(e);
         System.out.println("Constructeur de copie Entreprise appele");
         if (e != null) {
@@ -32,25 +54,59 @@ public class Entreprise extends Client {
         }
     }
 
+    /**
+     * Retourne la remise des entreprises.
+     *
+     * @return 0.10 (10% de remise)
+     */
     @Override
-    public double calculerRemise() { // Remise de 10% pour les entreprises
+    public double calculerRemise() {
         return 0.10;
     }
-    public void setRaisonSociale(String raisonSociale) { // Setter pour la raison sociale
+
+    /**
+     * Modifie la raison sociale.
+     *
+     * @param raisonSociale la nouvelle raison sociale
+     */
+    public void setRaisonSociale(String raisonSociale) {
         this.raisonSociale = raisonSociale;
     }
-    public String getRaisonSociale() { // Getter pour la raison sociale
+
+    /**
+     * Retourne la raison sociale.
+     *
+     * @return la raison sociale
+     */
+    public String getRaisonSociale() {
         return raisonSociale;
     }
-    public void setSiret(String siret) { // Setter pour le SIRET
+
+    /**
+     * Modifie le numéro SIRET.
+     *
+     * @param siret le nouveau numéro SIRET
+     */
+    public void setSiret(String siret) {
         this.siret = siret;
     }
-    public String getSiret() { // Getter pour le SIRET
+
+    /**
+     * Retourne le numéro SIRET.
+     *
+     * @return le numéro SIRET
+     */
+    public String getSiret() {
         return siret;
     }
 
+    /**
+     * Complète l'affichage de Client avec la raison sociale et le SIRET.
+     *
+     * @return le texte décrivant l'entreprise
+     */
     @Override
-    public String toString() { // Complète l'affichage de Client
+    public String toString() {
         return super.toString() + " - " + raisonSociale + " - siret " + siret;
     }
 }

@@ -4,14 +4,20 @@ import clients.Client;
 import java.util.Objects;
 import vehicules.Vehicule;
 
-public class ContratLocation { // Classe représentant un contrat de location
+/**
+ * Classe représentant un contrat de location entre un client et un véhicule.
+ */
+public class ContratLocation {
     private Client client;
     private Vehicule vehicule;
     private int dateDebut;
     private int dureeJours;
     private boolean cloture;
 
-    public ContratLocation() { // Constructeur par défaut
+    /**
+     * Constructeur par défaut : contrat sans client ni véhicule.
+     */
+    public ContratLocation() {
         this.client = null;
         this.vehicule = null;
         this.dateDebut = 1;
@@ -19,7 +25,16 @@ public class ContratLocation { // Classe représentant un contrat de location
         this.cloture = false;
     }
 
-    public ContratLocation(Client client, Vehicule vehicule, int dateDebut, int dureeJours) { // Constructeur d'initialisation
+    /**
+     * Constructeur d'initialisation : crée le contrat et réserve le véhicule.
+     * La disponibilité du véhicule doit être vérifiée avant par l'agence.
+     *
+     * @param client le client qui loue
+     * @param vehicule le véhicule loué
+     * @param dateDebut le jour de début de la location (1 à 365)
+     * @param dureeJours la durée de la location en jours
+     */
+    public ContratLocation(Client client, Vehicule vehicule, int dateDebut, int dureeJours) {
         this.client = client;
         this.vehicule = vehicule;
         this.dateDebut = dateDebut;
@@ -30,7 +45,12 @@ public class ContratLocation { // Classe représentant un contrat de location
         }
     }
 
-    public ContratLocation(ContratLocation c) { // Constructeur de copie
+    /**
+     * Constructeur de copie.
+     *
+     * @param c le contrat à copier
+     */
+    public ContratLocation(ContratLocation c) {
         if (c != null) {
             this.client = c.client;
             this.vehicule = c.vehicule;
@@ -46,27 +66,56 @@ public class ContratLocation { // Classe représentant un contrat de location
         }
     }
 
+    /**
+     * Retourne le client du contrat.
+     *
+     * @return le client
+     */
     public Client getClient() {
         return client;
     }
 
+    /**
+     * Retourne le véhicule loué.
+     *
+     * @return le véhicule
+     */
     public Vehicule getVehicule() {
         return vehicule;
     }
 
+    /**
+     * Retourne le jour de début de la location.
+     *
+     * @return le jour de début (1 à 365)
+     */
     public int getDateDebut() {
         return dateDebut;
     }
 
+    /**
+     * Retourne la durée de la location.
+     *
+     * @return la durée en jours
+     */
     public int getDureeJours() {
         return dureeJours;
     }
 
+    /**
+     * Indique si le contrat est clôturé.
+     *
+     * @return true si le contrat est clôturé
+     */
     public boolean isCloture() {
         return cloture;
     }
 
-    // Calcule le montant total avec la remise du client
+    /**
+     * Calcule le montant total : tarif de location x (1 - remise du client).
+     *
+     * @return le montant total en euros
+     */
     public double calculerMontantTotal() {
         if (vehicule == null) {
             return 0.0;
@@ -79,7 +128,9 @@ public class ContratLocation { // Classe représentant un contrat de location
         return tarif * (1.0 - remise);
     }
 
-    // Clôture le contrat et libère le véhicule
+    /**
+     * Clôture le contrat et libère le véhicule.
+     */
     public void cloturerContrat() {
         this.cloture = true;
         if (vehicule != null) {
@@ -87,6 +138,11 @@ public class ContratLocation { // Classe représentant un contrat de location
         }
     }
 
+    /**
+     * Retourne une description du contrat.
+     *
+     * @return le texte décrivant le contrat
+     */
     @Override
     public String toString() {
         String permis = "N/A";
@@ -103,6 +159,12 @@ public class ContratLocation { // Classe représentant un contrat de location
                 permis, immat, dateDebut, dureeJours, calculerMontantTotal(), Vehicule.DEVISE, cloture);
     }
 
+    /**
+     * Deux contrats sont égaux s'ils ont le même client, le même véhicule et la même date de début.
+     *
+     * @param obj l'objet à comparer
+     * @return true si les deux contrats sont égaux
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -135,6 +197,11 @@ public class ContratLocation { // Classe représentant un contrat de location
         return true;
     }
 
+    /**
+     * Calcule le hashCode à partir du client, du véhicule et de la date de début, comme equals().
+     *
+     * @return le hashCode du contrat
+     */
     @Override
     public int hashCode() {
         return Objects.hash(client, vehicule, dateDebut);
