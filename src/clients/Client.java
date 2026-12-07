@@ -1,13 +1,19 @@
 package clients;
 
-public class Client { // Classe représentant un client
+/**
+ * Classe représentant un client de l'agence.
+ */
+public class Client {
     private String nom;
     private String prenom;
     private final String numeroPermis;
     private String telephone;
     private int anneeNaissance;
 
-    public Client() { // Constructeur par défaut
+    /**
+     * Constructeur par défaut : chaînes à "N/A" et année de naissance à 2000.
+     */
+    public Client() {
     this.nom = "N/A";
     this.prenom = "N/A";
     this.numeroPermis = "N/A";
@@ -23,7 +29,16 @@ public class Client { // Classe représentant un client
     System.out.println("Nombre de clients crees: " + compteurClients);
     }
 
-    public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance) { // Constructeur d'initialisation
+    /**
+     * Constructeur d'initialisation.
+     *
+     * @param nom le nom
+     * @param prenom le prénom
+     * @param numeroPermis le numéro de permis, sert à identifier le client
+     * @param telephone le numéro de téléphone
+     * @param anneeNaissance l'année de naissance
+     */
+    public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance) {
         this.nom = nom;
         this.prenom = prenom;
         this.numeroPermis = numeroPermis;
@@ -39,7 +54,12 @@ public class Client { // Classe représentant un client
         System.out.println("Nombre de clients crees: " + compteurClients);
     }
 
-    public Client(Client c) { // Constructeur de copie
+    /**
+     * Constructeur de copie.
+     *
+     * @param c le client à copier
+     */
+    public Client(Client c) {
     if (c != null) {
         this.nom = c.nom;
         this.prenom = c.prenom;
@@ -54,63 +74,148 @@ public class Client { // Classe représentant un client
         this.anneeNaissance = 2000;
     }
     compteurClients++;
-    System.out.println("Client cree via le constructeur de copie :");}  
+    System.out.println("Client cree via le constructeur de copie :");}
 
-    public int calculerAge(int anneeCourante) { // Méthode pour calculer l'âge du client
+    /**
+     * Calcule l'âge du client.
+     *
+     * @param anneeCourante l'année actuelle
+     * @return l'âge du client
+     */
+    public int calculerAge(int anneeCourante) {
         return anneeCourante - anneeNaissance;
     }
 
-    public String getNom() { // Getter pour le nom
+    /**
+     * Retourne le nom.
+     *
+     * @return le nom
+     */
+    public String getNom() {
         return nom;
     }
-    public String getPrenom() { //Getter pour le prenom
+
+    /**
+     * Retourne le prénom.
+     *
+     * @return le prénom
+     */
+    public String getPrenom() {
         return prenom;
     }
-    public String getNumeroPermis() { // Getter pour le numero de permis
+
+    /**
+     * Retourne le numéro de permis.
+     *
+     * @return le numéro de permis
+     */
+    public String getNumeroPermis() {
         return numeroPermis;
     }
-    public String getTelephone() { // Getter pour le numero de telephone
+
+    /**
+     * Retourne le numéro de téléphone.
+     *
+     * @return le numéro de téléphone
+     */
+    public String getTelephone() {
         return telephone;
     }
-    public int getAnneeNaissance() { // Getter pour l'annee de naissance
+
+    /**
+     * Retourne l'année de naissance.
+     *
+     * @return l'année de naissance
+     */
+    public int getAnneeNaissance() {
         return anneeNaissance;
     }
 
-    public void setNom(String nom) { // Setter pour le nom
+    /**
+     * Modifie le nom.
+     *
+     * @param nom le nouveau nom
+     */
+    public void setNom(String nom) {
         this.nom = nom;
     }
-    public void setPrenom(String prenom) { // Setter pour le prenom
+
+    /**
+     * Modifie le prénom.
+     *
+     * @param prenom le nouveau prénom
+     */
+    public void setPrenom(String prenom) {
         this.prenom = prenom;
     }
-    public void setTelephone(String telephone) { // Setter pour le numero de telephone
+
+    /**
+     * Modifie le numéro de téléphone.
+     *
+     * @param telephone le nouveau numéro de téléphone
+     */
+    public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
-    public void setAnneeNaissance(int anneeNaissance) { // Setter pour l'annee de naissance
+
+    /**
+     * Modifie l'année de naissance.
+     *
+     * @param anneeNaissance la nouvelle année de naissance
+     */
+    public void setAnneeNaissance(int anneeNaissance) {
         this.anneeNaissance = anneeNaissance;
     }
 
     private static int compteurClients = 0;
 
-    public static int getCompteurClients() { // Getter pour le compteur de clients
+    /**
+     * Retourne le nombre total de clients créés.
+     *
+     * @return le compteur de clients
+     */
+    public static int getCompteurClients() {
         return compteurClients;
     }
 
+    /**
+     * Deux clients sont égaux s'ils ont le même numéro de permis.
+     *
+     * @param obj l'objet à comparer
+     * @return true si les deux clients ont le même numéro de permis
+     */
     @Override
-    public boolean equals(Object obj) { // Deux clients sont égaux s'ils ont le même numéro de permis
+    public boolean equals(Object obj) {
         if (!(obj instanceof Client)) return false; // null ou pas un Client
         Client autre = (Client) obj;
         return numeroPermis.equals(autre.numeroPermis);
     }
 
+    /**
+     * Retourne une description du client.
+     *
+     * @return le texte décrivant le client
+     */
     @Override
     public String toString() {
         return nom + " " + prenom + " - permis " + numeroPermis + " - tel " + telephone + " - ne en " + anneeNaissance;
     }
 
+    /**
+     * Calcule le hashCode à partir du numéro de permis, comme equals().
+     *
+     * @return le hashCode du client
+     */
     @Override
-    public int hashCode() { // Même attribut que equals()
+    public int hashCode() {
         return numeroPermis.hashCode();
     }
+
+    /**
+     * Retourne la remise accordée au client. Pas de remise par défaut.
+     *
+     * @return la remise (0.0 = aucune remise)
+     */
     public double calculerRemise() {
         return 0.0;
     }

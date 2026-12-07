@@ -9,7 +9,10 @@ import vehicules.Vehicule;
 import vehicules.VehiculeLuxe;
 import vehicules.Voiture;
 
-public class AgenceLocation { // Classe centrale de gestion de l'agence
+/**
+ * Classe centrale de gestion de l'agence : flotte, clients et contrats.
+ */
+public class AgenceLocation {
     private Vehicule[] flotte;
     private Client[] clients;
     private ContratLocation[] contrats;
@@ -17,7 +20,14 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
     private int nbClients;
     private int nbContrats;
 
-    public AgenceLocation(int capV, int capC, int capCo) { // Constructeur d'initialisation
+    /**
+     * Constructeur d'initialisation : crée les tableaux avec leur capacité maximale.
+     *
+     * @param capV le nombre maximum de véhicules
+     * @param capC le nombre maximum de clients
+     * @param capCo le nombre maximum de contrats
+     */
+    public AgenceLocation(int capV, int capC, int capCo) {
         this.flotte = new Vehicule[capV];
         this.clients = new Client[capC];
         this.contrats = new ContratLocation[capCo];
@@ -26,7 +36,12 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         this.nbContrats = 0;
     }
 
-    // Recherche un véhicule par son immatriculation
+    /**
+     * Recherche un véhicule par son immatriculation.
+     *
+     * @param immat l'immatriculation recherchée
+     * @return le véhicule trouvé, ou null s'il n'existe pas
+     */
     public Vehicule rechercherParImmatriculation(String immat) {
         if (immat == null) {
             return null;
@@ -39,7 +54,12 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return null;
     }
 
-    // Recherche un client par son numéro de permis
+    /**
+     * Recherche un client par son numéro de permis.
+     *
+     * @param numeroPermis le numéro de permis recherché
+     * @return le client trouvé, ou null s'il n'existe pas
+     */
     public Client rechercherClientParPermis(String numeroPermis) {
         if (numeroPermis == null) {
             return null;
@@ -52,7 +72,12 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return null;
     }
 
-    // Ajoute un véhicule si la flotte n'est pas pleine et sans doublon
+    /**
+     * Ajoute un véhicule si la flotte n'est pas pleine et s'il n'existe pas déjà.
+     *
+     * @param v le véhicule à ajouter
+     * @return true si le véhicule a été ajouté
+     */
     public boolean ajouterVehicule(Vehicule v) {
         if (v == null) {
             return false;
@@ -72,7 +97,12 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return true;
     }
 
-    // Ajoute un client si le tableau n'est pas plein et sans doublon
+    /**
+     * Ajoute un client si le tableau n'est pas plein et s'il n'existe pas déjà.
+     *
+     * @param c le client à ajouter
+     * @return true si le client a été ajouté
+     */
     public boolean ajouterClient(Client c) {
         if (c == null) {
             return false;
@@ -92,7 +122,15 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return true;
     }
 
-    // Loue un véhicule disponible à un client
+    /**
+     * Loue un véhicule à un client. La location est refusée si le véhicule n'est pas disponible.
+     *
+     * @param c le client qui loue
+     * @param v le véhicule à louer
+     * @param dateDebut le jour de début de la location (1 à 365)
+     * @param duree la durée de la location en jours
+     * @return le contrat créé, ou null si la location est refusée
+     */
     public ContratLocation louerVehicule(Client c, Vehicule v, int dateDebut, int duree) {
         if (c == null) {
             System.out.println("Client introuvable.");
@@ -117,7 +155,12 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return contrat;
     }
 
-    // Retourne un véhicule et clôture son contrat en cours
+    /**
+     * Retourne un véhicule et clôture son contrat en cours.
+     *
+     * @param immat l'immatriculation du véhicule rendu
+     * @return true si un contrat en cours a été clôturé
+     */
     public boolean retournerVehicule(String immat) {
         for (int i = 0; i < nbContrats; i = i + 1) {
             ContratLocation contrat = contrats[i];
@@ -135,14 +178,18 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return false;
     }
 
-    // Affiche toute la flotte
+    /**
+     * Affiche tous les véhicules de la flotte.
+     */
     public void afficherFlotte() {
         for (int i = 0; i < nbVehicules; i = i + 1) {
             System.out.println(flotte[i]);
         }
     }
 
-    // Affiche uniquement les véhicules disponibles
+    /**
+     * Affiche uniquement les véhicules disponibles.
+     */
     public void afficherVehiculesDisponibles() {
         for (int i = 0; i < nbVehicules; i = i + 1) {
             if (flotte[i].estDisponiblePourReservation()) {
@@ -151,7 +198,9 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         }
     }
 
-    // Affiche les véhicules qui nécessitent un entretien
+    /**
+     * Affiche les véhicules qui nécessitent un entretien.
+     */
     public void afficherVehiculesAEntretenir() {
         for (int i = 0; i < nbVehicules; i = i + 1) {
             if (flotte[i] instanceof Maintenable) {
@@ -163,7 +212,12 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         }
     }
 
-    // Effectue l'entretien d'un véhicule
+    /**
+     * Effectue l'entretien d'un véhicule s'il est Maintenable.
+     *
+     * @param immat l'immatriculation du véhicule
+     * @return true si l'entretien a été effectué
+     */
     public boolean effectuerEntretien(String immat) {
         Vehicule v = rechercherParImmatriculation(immat);
         if (v != null) {
@@ -177,7 +231,9 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         return false;
     }
 
-    // Compte les véhicules par catégorie
+    /**
+     * Compte et affiche le nombre de véhicules de chaque catégorie.
+     */
     public void compterVehiculesParCategorie() {
         int nbLuxe = 0;
         int nbVoitures = 0;
@@ -199,7 +255,9 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
                 + ", Motos : " + nbMotos + ", Utilitaires : " + nbUtilitaires);
     }
 
-    // Affiche le catalogue regroupé par catégorie
+    /**
+     * Affiche le catalogue des véhicules regroupés par catégorie.
+     */
     public void afficherCatalogueParCategorie() {
         for (int i = 0; i < nbVehicules; i = i + 1) {
             if (flotte[i] instanceof Voiture) {
@@ -225,7 +283,11 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         }
     }
 
-    // Affiche les contrats d'un client donné
+    /**
+     * Affiche tous les contrats d'un client.
+     *
+     * @param numeroPermis le numéro de permis du client
+     */
     public void afficherHistoriqueClient(String numeroPermis) {
         for (int i = 0; i < nbContrats; i = i + 1) {
             if (contrats[i].getClient() != null) {
@@ -236,7 +298,9 @@ public class AgenceLocation { // Classe centrale de gestion de l'agence
         }
     }
 
-    // Affiche le chiffre d'affaires, le taux d'occupation et les véhicules à réviser
+    /**
+     * Affiche le chiffre d'affaires, le taux d'occupation et le nombre de véhicules à réviser.
+     */
     public void afficherStatistiques() {
         double ca = 0.0;
         int nbLoues = 0;
