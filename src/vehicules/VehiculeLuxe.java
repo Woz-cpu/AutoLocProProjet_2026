@@ -7,7 +7,7 @@ public class VehiculeLuxe extends Voiture {
     public VehiculeLuxe(String immat, String marque, String modele, double tarif, int places, String carburant, boolean auto, boolean chauffeur, String[] options) { // Constructeur d'initialisation
         super(immat, marque, modele, tarif, places, carburant, auto);
         this.chauffeurInclus = chauffeur;
-        this.options = options;
+        this.options = (options != null) ? options.clone() : new String[0];
     }
 
     public VehiculeLuxe() { // Constructeur par défaut
@@ -15,9 +15,28 @@ public class VehiculeLuxe extends Voiture {
         this.chauffeurInclus = false;
         this.options = new String[0];
     }
-    public VehiculeLuxe(VehiculeLuxe v, boolean chauffeur, String[] options) { // Constructeur de copie
-        super(v);
-        this.chauffeurInclus = chauffeur;
-        this.options = options;
+    public VehiculeLuxe(VehiculeLuxe v) { // Constructeur de copie
+    super(v);
+    if (v != null) {
+        this.chauffeurInclus = v.chauffeurInclus;
+        this.options = v.options.clone();
+    }
+    else {
+        this.chauffeurInclus = false;
+        this.options = new String[0];
+    }
+    }
+
+    public boolean isChauffeurInclus() {
+        return chauffeurInclus;
+    }
+
+    public String[] getOptions() {
+        return options.clone();
+    }
+
+    @Override
+    public String toString() { // Complète l'affichage de Voiture avec le chauffeur et les options
+        return super.toString() + " - chauffeur : " + (chauffeurInclus ? "oui" : "non") + " - options : " + String.join(", ", options);
     }
 }

@@ -1,8 +1,8 @@
 package vehicules;
-import java.util.Objects;
+import clients.Client;
 import interfaces.Assurable;
 import interfaces.Reservable;
-import clients.Client;
+import java.util.Objects;
 
 public class Vehicule implements Assurable, Reservable {
     protected String immatriculation;

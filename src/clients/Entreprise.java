@@ -5,28 +5,49 @@ public class Entreprise extends Client {
     private String raisonSociale;
     private String siret;
 
-    public Entreprise(String nom, String prenom, String numeroPermis, String telephone,
-                      int anneeNaissance, String raisonSociale, String siret) {
+    public Entreprise(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance, String raisonSociale, String siret) { // Constructeur d'initialisation
         
         super(nom, prenom, numeroPermis, telephone, anneeNaissance);
         this.raisonSociale = raisonSociale;
         this.siret = siret;
     }
 
+    public Entreprise() { // Constructeur par défaut
+        super();
+        this.raisonSociale = "N/A";
+        this.siret = "N/A";
+    }
+
+    public Entreprise(Entreprise e) { // Constructeur de copie
+        super(e);
+        if (e != null) {
+            this.raisonSociale = e.raisonSociale;
+            this.siret = e.siret;
+        } else {
+            this.raisonSociale = "N/A";
+            this.siret = "N/A";
+        }
+    }
+
     @Override
-    public double calculerRemise() {
+    public double calculerRemise() { // Remise de 10% pour les entreprises
         return 0.10;
     }
-    public void setRaisonSociale(String raisonSociale) {
+    public void setRaisonSociale(String raisonSociale) { // Setter pour la raison sociale
         this.raisonSociale = raisonSociale;
     }
-    public String getRaisonSociale() {
+    public String getRaisonSociale() { // Getter pour la raison sociale
         return raisonSociale;
     }
-    public void setSiret(String siret) {
+    public void setSiret(String siret) { // Setter pour le SIRET
         this.siret = siret;
     }
-    public String getSiret() {
+    public String getSiret() { // Getter pour le SIRET
         return siret;
+    }
+
+    @Override
+    public String toString() { // Complète l'affichage de Client
+        return super.toString() + " - " + raisonSociale + " - siret " + siret;
     }
 }
